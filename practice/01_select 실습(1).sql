@@ -13,9 +13,10 @@ order by category_name desc;
 -- 메뉴명에 '밥'이 포함되고, 가격이 20,000원 이상 30,000원 이하인 메뉴의 
 -- 메뉴명과 가격을 출력하세요.
 
-
+select menu_name , menu_price
 from tbl_menu
-where 
+where menu_name like '%밥'
+order by menu_name between 20000 and 30000 ;
 
 
 

@@ -402,10 +402,85 @@ CREATE TABLE IF NOT EXISTS user_enum (
 );
 
 
+-- # ==============================================================
+-- # [alter 테이블 수정]
+-- alter table 테이블명 [서브명령어] ....
+-- - add 컬럼/제약조건 추가
+-- - drop 컬럼/제약조건 삭제
+-- - modify 컬럼 자료형/not null/기본값 변경
+-- - change 컬럼명 변경
+-- - rename 테이블명 변경
 
+select*from product;
 
+-- 컬럼 추가
+alter table product
+add description varchar(255)
+not null -- 빈칸 X == 값이 꼭 존재해야 한다.
+default '설명 없음'
+after price;
 
+select*from product;
 
+-- 컬럼 삭제
+alter table product
+drop description;
 
+select*from product;
 
+-- 제약조건 확인
+desc product;
+select*from product;
 
+-- name에 unique 제약조건 추가
+alter table product
+add unique(name);
+
+desc product;
+
+-- 제약조건 삭제(name unique 삭제)
+alter table product
+drop constraint name;
+
+desc product;
+
+-- not null은 modify만 가능
+alter table product
+modify name varchar(100) null;
+
+desc product;
+
+alter table product
+modify name varchar(100) not null;
+
+desc product;
+
+-- 컬럼명 변경
+alter table product
+change name product_name varchar(100) not null;
+
+desc product;
+
+-- # ============================
+-- ### DROP : 버림
+DROP TABLE IF EXISTS product;
+desc product;
+
+/*
+drop table product;
+
+create table product(
+  id    int primary key auto_increment comment '상품식별코드', 
+  name  varchar(100) not null comment '상품명', 
+  price int not null default 0 comment '상품가격',
+  created_at datetime default current_timestamp comment '상품등록일시'
+);
+
+-- product 테이블에 데이터 추가(INSERT)
+insert into product(name) values('텀블러');
+select * from product;
+
+insert into product(name, price) values('머그컵', 5000);
+select * from product;
+
+*/
